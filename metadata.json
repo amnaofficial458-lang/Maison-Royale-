@@ -1,0 +1,6 @@
+{
+  "name": "MAISON ROYALE",
+  "description": "Maison Royale — French-inspired luxury bakery and patisserie. Bespoke celebration cakes, artisan pastries, and handcrafted cookies. Where Every Bite Feels Royal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
