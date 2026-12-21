@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   BakeryProduct,
   CAKE_FILTERS,
@@ -44,25 +45,31 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
 
   return (
     <>
-      {/* SECTION: OUR CAKES (#cakes) */}
-      <section id="cakes" className="py-20 sm:py-24 px-5 sm:px-8 bg-[#FAF7F0]">
+      {/* SECTION: OUR CAKES (#cakes) — Pearl White & Warm Ivory Canvas */}
+      <section id="cakes" className="py-20 sm:py-24 px-5 sm:px-8 bg-[#FCFDFE]">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center gap-3 text-xs tracking-[0.22em] uppercase text-[#8F6B24] font-medium">
-              <span className="h-px w-8 bg-[#C8A252]/50" aria-hidden="true" />
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl mx-auto text-center"
+          >
+            <div className="royal-ornament-bar text-xs tracking-[0.22em] uppercase text-[#947233] font-medium">
+              <span className="royal-ornament-line" aria-hidden="true" />
               <CrownLogo size="sm" />
-              <span className="h-px w-8 bg-[#C8A252]/50" aria-hidden="true" />
+              <span className="royal-ornament-line" aria-hidden="true" />
             </div>
 
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl font-semibold text-[#2A1912] tracking-tight text-balance">
+            <h2 className="mt-4 font-display text-4xl sm:text-5xl font-semibold text-[#102136] tracking-tight text-balance">
               Our Cakes
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base text-[#5B4337] leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-[#3D526B] leading-relaxed">
               Chocolate, Strawberry, Red Velvet, Birthday, Wedding, and Premium Designer Cakes
               crafted to order · Rs. 5,000 – Rs. 10,000.
             </p>
-          </div>
+          </motion.div>
 
           {/* Cake Category Filter Tabs */}
           <div
@@ -79,10 +86,10 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCakeFilter(filter.id)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A252] ${
+                  className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A464] ${
                     isActive
-                      ? 'bg-[#2A1912] text-[#E8CF92] shadow-sm'
-                      : 'bg-[#F2E8DA] text-[#4F372C] hover:bg-[#E7D8C3] hover:text-[#2A1912] border border-[#C8A252]/25'
+                      ? 'bg-[#102136] text-[#F2E2BA] border border-[#C6A464]/60 shadow-[0_8px_20px_rgba(16,33,54,0.18)]'
+                      : 'bg-[#F2F6F9] text-[#3D526B] hover:bg-[#E2EDF4] hover:text-[#102136] border border-[#C6A464]/28'
                   }`}
                 >
                   {filter.label}
@@ -92,7 +99,13 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
           </div>
 
           {/* Cakes Grid */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+          <motion.div
+            key={activeCakeFilter}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8"
+          >
             {filteredCakes.map((cake) => (
               <ProductCard
                 key={cake.id}
@@ -101,32 +114,40 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
                 onInspect={onInspect}
               />
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* SECTION: PASTRIES (#pastries) */}
+      {/* SECTION: PASTRIES (#pastries) — Soft Powder Blue Salon */}
       <section
         id="pastries"
-        className="py-20 sm:py-24 px-5 sm:px-8 bg-[#F6E4E1]/55 border-y border-[#C8A252]/20"
+        className="py-20 sm:py-24 px-5 sm:px-8 bg-powder-salon border-y border-[#C6A464]/28"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center gap-3 text-xs tracking-[0.22em] uppercase text-[#8F6B24] font-medium">
-              <span className="h-px w-8 bg-[#C8A252]/50" aria-hidden="true" />
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl mx-auto text-center"
+          >
+            <div className="royal-ornament-bar text-xs tracking-[0.22em] uppercase text-[#947233] font-medium">
+              <span className="royal-ornament-line" aria-hidden="true" />
+              <span className="royal-diamond" aria-hidden="true" />
               <span>French Viennoiserie &amp; Slices</span>
-              <span className="h-px w-8 bg-[#C8A252]/50" aria-hidden="true" />
+              <span className="royal-diamond" aria-hidden="true" />
+              <span className="royal-ornament-line" aria-hidden="true" />
             </div>
 
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl font-semibold text-[#2A1912] tracking-tight text-balance">
+            <h2 className="mt-4 font-display text-4xl sm:text-5xl font-semibold text-[#102136] tracking-tight text-balance">
               Pastries
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base text-[#5B4337] leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-[#3D526B] leading-relaxed">
               Flaky croissants, chocolate pastries, Chantilly cream slices, fresh fruit, and
               special designer pastries · Rs. 500 – Rs. 2,000.
             </p>
-          </div>
+          </motion.div>
 
           {/* Pastry Category Filter Tabs */}
           <div
@@ -143,10 +164,10 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActivePastryFilter(filter.id)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A252] ${
+                  className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A464] ${
                     isActive
-                      ? 'bg-[#2A1912] text-[#E8CF92] shadow-sm'
-                      : 'bg-[#FFFDF9] text-[#4F372C] hover:bg-[#F2E8DA] hover:text-[#2A1912] border border-[#C8A252]/25'
+                      ? 'bg-[#102136] text-[#F2E2BA] border border-[#C6A464]/60 shadow-[0_8px_20px_rgba(16,33,54,0.18)]'
+                      : 'bg-[#FCFDFE] text-[#3D526B] hover:bg-[#F8F5EF] hover:text-[#102136] border border-[#C6A464]/30'
                   }`}
                 >
                   {filter.label}
@@ -156,7 +177,13 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
           </div>
 
           {/* Pastries Grid */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+          <motion.div
+            key={activePastryFilter}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"
+          >
             {filteredPastries.map((item) => (
               <ProductCard
                 key={item.id}
@@ -165,29 +192,37 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
                 onInspect={onInspect}
               />
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* SECTION: COOKIES (#cookies) */}
-      <section id="cookies" className="py-20 sm:py-24 px-5 sm:px-8 bg-[#F2E8DA]/60">
+      {/* SECTION: COOKIES (#cookies) — Warm Ivory & Cream Salon */}
+      <section id="cookies" className="py-20 sm:py-24 px-5 sm:px-8 bg-ivory-salon">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center gap-3 text-xs tracking-[0.22em] uppercase text-[#8F6B24] font-medium">
-              <span className="h-px w-8 bg-[#C8A252]/50" aria-hidden="true" />
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl mx-auto text-center"
+          >
+            <div className="royal-ornament-bar text-xs tracking-[0.22em] uppercase text-[#947233] font-medium">
+              <span className="royal-ornament-line" aria-hidden="true" />
+              <span className="royal-diamond" aria-hidden="true" />
               <span>Biscuiterie Royale</span>
-              <span className="h-px w-8 bg-[#C8A252]/50" aria-hidden="true" />
+              <span className="royal-diamond" aria-hidden="true" />
+              <span className="royal-ornament-line" aria-hidden="true" />
             </div>
 
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl font-semibold text-[#2A1912] tracking-tight text-balance">
+            <h2 className="mt-4 font-display text-4xl sm:text-5xl font-semibold text-[#102136] tracking-tight text-balance">
               Cookies
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base text-[#5B4337] leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-[#3D526B] leading-relaxed">
               Chocolate chip, cultured French butter, double chocolate, premium assorted gift
               boxes, and spiced heritage cookies · Rs. 500 – Rs. 1,200.
             </p>
-          </div>
+          </motion.div>
 
           {/* Cookie Category Filter Tabs */}
           <div
@@ -204,10 +239,10 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCookieFilter(filter.id)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A252] ${
+                  className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A464] ${
                     isActive
-                      ? 'bg-[#2A1912] text-[#E8CF92] shadow-sm'
-                      : 'bg-[#FFFDF9] text-[#4F372C] hover:bg-[#FAF7F0] hover:text-[#2A1912] border border-[#C8A252]/25'
+                      ? 'bg-[#102136] text-[#F2E2BA] border border-[#C6A464]/60 shadow-[0_8px_20px_rgba(16,33,54,0.18)]'
+                      : 'bg-[#FCFDFE] text-[#3D526B] hover:bg-[#E9F1F6] hover:text-[#102136] border border-[#C6A464]/30'
                   }`}
                 >
                   {filter.label}
@@ -217,7 +252,13 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
           </div>
 
           {/* Cookies Grid */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+          <motion.div
+            key={activeCookieFilter}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"
+          >
             {filteredCookies.map((item) => (
               <ProductCard
                 key={item.id}
@@ -226,7 +267,7 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
                 onInspect={onInspect}
               />
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
     </>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BakeryProduct } from './data/catalog';
 import { Navbar } from './components/Navbar';
 import { WelcomeHero } from './components/WelcomeHero';
+import { BrandStorySection } from './components/BrandStorySection';
 import { CatalogSections } from './components/CatalogSections';
 import { ReviewsSection } from './components/ReviewsSection';
 import { HowToOrderSection, TrayItem } from './components/HowToOrderSection';
@@ -49,11 +50,12 @@ export default function App() {
   const totalCount = trayItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F0] text-[#2A1912]">
+    <div className="min-h-screen flex flex-col bg-[#FCFDFE] text-[#102136]">
       <Navbar orderCount={totalCount} onOpenTray={() => setTrayOpen(true)} />
 
       <main className="flex-1">
         <WelcomeHero />
+        <BrandStorySection />
         <CatalogSections
           onAddToTray={handleAddToTray}
           onInspect={(product) => setInspectedProduct(product)}

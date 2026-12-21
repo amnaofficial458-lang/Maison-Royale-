@@ -30,33 +30,51 @@ export const Navbar: React.FC<NavbarProps> = ({ orderCount, onOpenTray }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const solidHeader = scrolled || mobileMenuOpen;
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-        scrolled || mobileMenuOpen
-          ? 'bg-[#FAF7F0]/95 backdrop-blur-md border-b border-[#C8A252]/25 text-[#2A1912] shadow-[0_4px_24px_rgba(42,25,18,0.08)]'
-          : 'bg-gradient-to-b from-[#1E110B]/80 to-transparent text-[#FAF7F0]'
+        solidHeader
+          ? 'bg-[#FCFDFE]/95 backdrop-blur-md border-b border-[#C6A464]/35 text-[#102136] shadow-[0_8px_30px_rgba(16,33,54,0.08)]'
+          : 'bg-gradient-to-b from-[#102136]/75 via-[#102136]/35 to-transparent text-[#FCFDFE]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4 xl:gap-8">
-        {/* Zone 1: Brand Wordmark */}
+      {/* Subtle champagne gold hairline rule when scrolled */}
+      {solidHeader && (
+        <div
+          className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#C6A464] to-transparent opacity-70"
+          aria-hidden="true"
+        />
+      )}
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4 xl:gap-8">
+        {/* Zone 1: Royal Crest & Wordmark */}
         <a
           href="#home"
-          className="flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A252]"
+          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A464]"
         >
-          <CrownLogo size="sm" />
           <span
-            className={`font-display text-base sm:text-xl font-bold tracking-[0.14em] uppercase ${
-              scrolled || mobileMenuOpen
-                ? 'text-[#8F6B24]'
-                : 'bg-gradient-to-r from-[#F2DFB0] via-[#E8CF92] to-[#C8A252] bg-clip-text text-transparent'
+            className={`inline-flex items-center justify-center rounded-full p-1.5 border transition-colors ${
+              solidHeader
+                ? 'bg-[#102136] border-[#C6A464]/50'
+                : 'bg-[#102136]/40 border-[#E6CFA0]/45 backdrop-blur-xs'
+            }`}
+          >
+            <CrownLogo size="sm" />
+          </span>
+          <span
+            className={`font-display text-base sm:text-xl font-bold tracking-[0.16em] uppercase ${
+              solidHeader
+                ? 'text-[#102136]'
+                : 'bg-gradient-to-r from-[#FCF5E3] via-[#E6CFA0] to-[#C6A464] bg-clip-text text-transparent'
             }`}
           >
             MAISON ROYALE
           </span>
         </a>
 
-        {/* Zone 2: 7 Navigation Links */}
+        {/* Zone 2: 7 Smooth-Scroll Navigation Links */}
         <nav
           aria-label="Primary"
           className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-medium"
@@ -65,26 +83,30 @@ export const Navbar: React.FC<NavbarProps> = ({ orderCount, onOpenTray }) => {
             <a
               key={link.href}
               href={link.href}
-              className={`whitespace-nowrap shrink-0 py-1 border-b border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A252] ${
-                scrolled
-                  ? 'text-[#4F372C] hover:text-[#2A1912] hover:border-[#C8A252]'
-                  : 'text-[#FAF7F0]/90 hover:text-[#E8CF92] hover:border-[#E8CF92]'
+              className={`group relative whitespace-nowrap shrink-0 py-1.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A464] ${
+                solidHeader
+                  ? 'text-[#3D526B] hover:text-[#102136]'
+                  : 'text-[#FCFDFE]/92 hover:text-[#E6CFA0]'
               }`}
             >
               {link.label}
+              <span
+                aria-hidden="true"
+                className={`absolute left-0 bottom-0 h-[1.5px] w-full origin-left scale-x-0 transition-transform duration-200 group-hover:scale-x-100 ${
+                  solidHeader ? 'bg-[#C6A464]' : 'bg-[#E6CFA0]'
+                }`}
+              />
             </a>
           ))}
         </nav>
 
-        {/* Zone 3: Primary Action + Mobile Hamburger */}
+        {/* Zone 3: Order Tray Button + Mobile Menu Toggle */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onOpenTray}
-            className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A252] ${
-              scrolled || mobileMenuOpen
-                ? 'bg-[#2A1912] text-[#E8CF92] hover:bg-[#3E261C]'
-                : 'bg-gradient-to-r from-[#E8CF92] to-[#C8A252] text-[#2A1912] hover:brightness-105'
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A464] ${
+              solidHeader ? 'btn-royal-navy' : 'btn-royal-gold'
             }`}
           >
             <ShoppingBag className="w-4 h-4 shrink-0" />
@@ -96,10 +118,10 @@ export const Navbar: React.FC<NavbarProps> = ({ orderCount, onOpenTray }) => {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className={`lg:hidden p-2 rounded-lg transition-colors cursor-pointer ${
-              scrolled || mobileMenuOpen
-                ? 'text-[#2A1912] hover:bg-[#F2E8DA]'
-                : 'text-[#FAF7F0] hover:bg-white/10'
+            className={`lg:hidden p-2 rounded-full border transition-colors cursor-pointer ${
+              solidHeader
+                ? 'text-[#102136] border-[#C6A464]/35 hover:bg-[#E9F1F6]'
+                : 'text-[#FCFDFE] border-[#E6CFA0]/40 hover:bg-[#102136]/40'
             }`}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -111,16 +133,17 @@ export const Navbar: React.FC<NavbarProps> = ({ orderCount, onOpenTray }) => {
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="lg:hidden bg-[#FAF7F0] border-t border-[#C8A252]/20 px-6 py-4 flex flex-col gap-1 shadow-lg"
+          className="lg:hidden bg-[#FCFDFE] border-t border-[#C6A464]/25 px-6 py-4 flex flex-col gap-1 shadow-xl"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 text-sm font-medium text-[#2A1912] border-b border-[#C8A252]/15 last:border-none hover:text-[#8F6B24] transition-colors"
+              className="py-3 text-sm font-medium text-[#102136] border-b border-[#DCE7EF] last:border-none hover:text-[#947233] transition-colors flex items-center justify-between"
             >
-              {link.label}
+              <span>{link.label}</span>
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#C6A464]/70" aria-hidden="true" />
             </a>
           ))}
         </nav>

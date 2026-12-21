@@ -1,113 +1,188 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ShoppingBag } from 'lucide-react';
 import { CrownLogo } from './CrownLogo';
 import { HERO_BAKERY_VIDEO } from '../data/catalog';
+import heroBakeryVideoUrl from '../media/hero-bakery.mp4';
+import heroBakeryPosterUrl from '../media/hero-bakery-poster.jpg';
 
 export const WelcomeHero: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Ensure muted autoplay works reliably across browsers in production builds.
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+
+    const tryPlay = () => {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Silently ignore if the browser power-saver policy defers autoplay.
+        });
+      }
+    };
+
+    tryPlay();
+    video.addEventListener('canplay', tryPlay, { once: true });
+
+    return () => {
+      video.removeEventListener('canplay', tryPlay);
+    };
+  }, []);
+
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#22140E]"
+      className="relative min-h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-[#102136]"
     >
-      {/* Full-screen provided luxury bakery background video (softly blurred) */}
+      {/* Original Canva MP4 background video — preserved & softly blurred behind pearlescent navy veil */}
       <div className="absolute inset-0 overflow-hidden">
         <video
-          src={HERO_BAKERY_VIDEO}
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
+          poster={heroBakeryPosterUrl}
           aria-label="Maison Royale cake decorating showcase video"
           className="w-full h-full object-cover object-[68%_50%] blur-[2px] scale-[1.03]"
-        />
-        {/* Light chocolate overlay so the video stays clearly visible while text remains crisp */}
+        >
+          <source src={heroBakeryVideoUrl} type="video/mp4" />
+          <source src={HERO_BAKERY_VIDEO} type="video/mp4" />
+        </video>
+
+        {/* Luminous Powder-Blue & Deep Navy translucent veil so the video remains clearly visible */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#1A0E09]/52 via-[#1A0E09]/28 to-[#1A0E09]/60"
+          className="absolute inset-0 bg-gradient-to-b from-[#102136]/62 via-[#18314D]/36 to-[#102136]/76"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(24,14,9,0.42)_0%,rgba(24,14,9,0.10)_56%,rgba(20,11,7,0.45)_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,33,54,0.46)_0%,rgba(220,231,239,0.08)_55%,rgba(16,33,54,0.55)_100%)]"
           aria-hidden="true"
         />
       </div>
 
-      {/* Central Welcome Showcase */}
-      <div className="relative z-10 max-w-3xl mx-auto px-6 pt-24 pb-16 text-center flex flex-col items-center">
-        {/* Golden Crown Logo at top centre */}
+      {/* Top spacer for fixed navbar */}
+      <div className="h-16 sm:h-[74px] shrink-0" aria-hidden="true" />
+
+      {/* Central Royal Welcome Frame */}
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+        <div className="relative px-5 py-10 sm:px-12 sm:py-14 rounded-[2rem] border border-[#E6CFA0]/35 bg-[#102136]/26 backdrop-blur-[3px] shadow-[0_24px_70px_rgba(10,22,38,0.34)] text-center flex flex-col items-center">
+          {/* Delicate inner gold hairline frame */}
+          <div
+            className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-[1.5rem] border border-[#E6CFA0]/25"
+            aria-hidden="true"
+          />
+
+          {/* Golden Crown Crest */}
+          <motion.div
+            initial={{ opacity: 0, y: -14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mb-5 flex flex-col items-center"
+          >
+            <div className="p-3.5 sm:p-4 rounded-full bg-gradient-to-b from-[#162B45]/85 to-[#102136]/90 border border-[#E6CFA0]/65 shadow-[0_12px_34px_rgba(16,33,54,0.45)]">
+              <CrownLogo size="lg" />
+            </div>
+
+            <div className="mt-4 royal-ornament-bar text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#EFE0BC]">
+              <span className="royal-ornament-line" aria-hidden="true" />
+              <span className="royal-diamond" aria-hidden="true" />
+              <span>French Patisserie</span>
+              <span className="royal-diamond" aria-hidden="true" />
+              <span className="royal-ornament-line" aria-hidden="true" />
+            </div>
+          </motion.div>
+
+          {/* Animated Welcome Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.95, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="relative font-display text-4xl sm:text-6xl md:text-[4.25rem] lg:text-[4.75rem] font-bold tracking-[0.04em] text-gold-shimmer leading-[1.08] text-balance drop-shadow-[0_6px_26px_rgba(10,22,38,0.65)]"
+          >
+            Welcome to Maison Royale
+          </motion.h1>
+
+          {/* Sub-headline directly underneath */}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mt-5 font-display italic text-xl sm:text-2xl md:text-[2rem] text-[#FCFDFE] font-normal tracking-wide text-balance drop-shadow-[0_2px_12px_rgba(10,22,38,0.6)]"
+          >
+            Where Every Sweet Moment Becomes Extraordinary.
+          </motion.p>
+
+          {/* Warm Welcoming Message */}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mt-4 max-w-xl text-sm sm:text-base text-[#E7F0F6] leading-relaxed font-light"
+          >
+            Step into a serene atelier of pearl-soft elegance, pure French butter, velvety Belgian
+            chocolate, and bespoke celebrations crafted fresh to order.
+          </motion.p>
+
+          {/* Custom Dual Luxury Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.54, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto"
+          >
+            <a
+              href="#cakes"
+              className="btn-royal-gold group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6CFA0]"
+            >
+              <ShoppingBag className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
+              <span>Shop Now</span>
+            </a>
+
+            <a
+              href="#about"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#FCFDFE]/14 border border-[#E6CFA0]/70 text-[#FCFDFE] backdrop-blur-sm font-medium text-xs sm:text-sm tracking-[0.14em] uppercase hover:bg-[#FCFDFE]/24 hover:border-[#FCF5E3] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6CFA0]"
+            >
+              <span>Explore Our Collection</span>
+              <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Scroll Cue */}
         <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-5 flex flex-col items-center"
-        >
-          <div className="p-3.5 rounded-full bg-[#2A1912]/45 border border-[#E8CF92]/45 backdrop-blur-sm shadow-[0_8px_32px_rgba(0,0,0,0.32)]">
-            <CrownLogo size="lg" />
-          </div>
-          <div className="mt-4 flex items-center gap-3 text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#E8CF92]">
-            <span className="h-px w-8 bg-[#E8CF92]/60" aria-hidden="true" />
-            <span>Haute Pâtisserie Française</span>
-            <span className="h-px w-8 bg-[#E8CF92]/60" aria-hidden="true" />
-          </div>
-        </motion.div>
-
-        {/* MAISON ROYALE in large golden typography */}
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold tracking-[0.12em] bg-gradient-to-b from-[#FAF0D4] via-[#E8CF92] to-[#C8A252] bg-clip-text text-transparent leading-[1.06] text-balance drop-shadow-[0_6px_26px_rgba(0,0,0,0.5)]"
-        >
-          MAISON ROYALE
-        </motion.h1>
-
-        {/* Tagline directly underneath */}
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 font-display italic text-2xl sm:text-3xl md:text-[2.15rem] text-[#FAF7F0] font-normal tracking-wide drop-shadow-sm"
-        >
-          “Where Every Bite Feels Royal.”
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 max-w-xl text-sm sm:text-base text-[#F2E8DA]/90 leading-relaxed font-light"
-        >
-          Bespoke celebration cakes, flaky French pastries, and handcrafted cookies prepared with
-          pure cultured butter and fine Belgian chocolate.
-        </motion.p>
-
-        {/* Golden EXPLORE OUR COLLECTION button */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-9"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 0.85 }}
+          className="mt-6 hidden sm:flex justify-center"
         >
           <a
-            href="#cakes"
-            className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#EFE0B4] via-[#D4B062] to-[#B68D3B] text-[#2A1912] font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase shadow-[0_12px_34px_rgba(200,162,82,0.38)] hover:shadow-[0_16px_42px_rgba(232,207,146,0.5)] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8CF92]"
+            href="#about"
+            aria-label="Scroll to About Maison Royale"
+            className="inline-flex flex-col items-center gap-1.5 text-[10px] tracking-[0.28em] uppercase text-[#E6CFA0]/85 hover:text-[#FCFDFE] transition-colors"
           >
-            <span>EXPLORE OUR COLLECTION</span>
-            <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
+            <span>Discover</span>
+            <span className="animate-scroll-cue w-px h-7 bg-gradient-to-b from-[#E6CFA0] to-transparent" />
           </a>
         </motion.div>
       </div>
 
-      {/* Bottom Provenance Strip */}
-      <div className="relative z-10 w-full border-t border-[#E8CF92]/20 bg-[#1B0F0A]/65 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#F2E8DA]/90 tracking-wide">
+      {/* Bottom Pearl & Gold Provenance Ribbon */}
+      <div className="relative z-10 w-full border-t border-[#E6CFA0]/30 bg-[#102136]/78 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#E7F0F6] tracking-wide">
           <span>Pure French Butter</span>
-          <span aria-hidden="true" className="text-[#C8A252]">·</span>
+          <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-[#C6A464]" />
           <span>Belgian Couverture Chocolate</span>
-          <span aria-hidden="true" className="text-[#C8A252]">·</span>
+          <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-[#C6A464]" />
           <span>Bespoke Celebration &amp; Wedding Cakes</span>
-          <span aria-hidden="true" className="text-[#C8A252]">·</span>
+          <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-[#C6A464]" />
           <span>WhatsApp Direct Concierge</span>
         </div>
       </div>
