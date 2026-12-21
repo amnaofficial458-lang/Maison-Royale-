@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown } from 'lucide-react';
 import { CrownLogo } from './CrownLogo';
-import { HERO_BAKERY_IMAGE } from '../data/catalog';
+import { HERO_BAKERY_VIDEO } from '../data/catalog';
 
 export const WelcomeHero: React.FC = () => {
   return (
@@ -10,21 +10,25 @@ export const WelcomeHero: React.FC = () => {
       id="home"
       className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#22140E]"
     >
-      {/* Full-screen provided luxury bakery background image */}
-      <div className="absolute inset-0">
-        <img
-          src={HERO_BAKERY_IMAGE}
-          alt="Maison Royale luxury celebration cake illuminated by candlelight"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-[center_45%] scale-[1.02]"
+      {/* Full-screen provided luxury bakery background video (softly blurred) */}
+      <div className="absolute inset-0 overflow-hidden">
+        <video
+          src={HERO_BAKERY_VIDEO}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-label="Maison Royale cake decorating showcase video"
+          className="w-full h-full object-cover object-[68%_50%] blur-[2px] scale-[1.03]"
         />
-        {/* Subtle dark chocolate overlay for crisp typography contrast */}
+        {/* Light chocolate overlay so the video stays clearly visible while text remains crisp */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#1A0E09]/78 via-[#24150E]/58 to-[#1A0E09]/86"
+          className="absolute inset-0 bg-gradient-to-b from-[#1A0E09]/52 via-[#1A0E09]/28 to-[#1A0E09]/60"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(28,16,10,0.58)_0%,rgba(28,16,10,0.22)_62%,rgba(22,12,8,0.78)_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(24,14,9,0.42)_0%,rgba(24,14,9,0.10)_56%,rgba(20,11,7,0.45)_100%)]"
           aria-hidden="true"
         />
       </div>

@@ -52,8 +52,8 @@ export const WHATSAPP_DISPLAY = '+92 300 0000000 (Placeholder)';
 export const INSTAGRAM_HANDLE = '@maisonroyale.patisserie';
 export const INSTAGRAM_URL = 'https://instagram.com/';
 export const BUSINESS_LOCATION = 'Flagship Patisserie Lounge — Location Placeholder, Lahore / Karachi / Islamabad';
-export const HERO_BAKERY_IMAGE =
-  '/assets/aistudio/IMG_7f36782c-cb1c-48bc-b0f3-28a5becd048e_947fe03f.jpg';
+export const HERO_BAKERY_VIDEO =
+  '/assets/aistudio/20261219_194039_0000_8df6bbf8.mp4';
 
 export function formatPkr(amount: number): string {
   return `Rs. ${amount.toLocaleString('en-PK')}`;
@@ -293,32 +293,6 @@ export const PASTRIES_CATALOG: BakeryProduct[] = [
     description:
       'Architectural three-layer vanilla sponge with slow-simmered fruit compote, whipped mascarpone, and caramelised crisps.',
     image: '/assets/aistudio/IMG_0069_b994ab01.jpg',
-  },
-  {
-    id: 'pastry-designer-trio',
-    name: 'Patisserie Tasting Trio — Caramelised Gold',
-    subtitle: 'Curated 3-Piece Designer Pastry Box',
-    section: 'pastries',
-    categories: ['designer', 'cream', 'fruit'],
-    categoryLabel: 'Special Designer Pastries',
-    pricePkr: 1950,
-    servingInfo: 'Box of 3 Designer Slices',
-    description:
-      'A curated tasting trio of our signature caramelised fruit and Chantilly cream layer pastries, boxed for gifting.',
-    image: '/assets/aistudio/IMG_007832a9-687b-4fbb-ad57-1f386ae17fbc_8844aa3e.jpg',
-  },
-  {
-    id: 'pastry-triple-chocolate-slice',
-    name: 'Noir Triple-Layer Mousse Pastry',
-    subtitle: 'Dark Ganache · Chocolate Diplomat Cream',
-    section: 'pastries',
-    categories: ['chocolate', 'designer'],
-    categoryLabel: 'Chocolate Pastries',
-    pricePkr: 1150,
-    servingInfo: 'Individual Couture Slice',
-    description:
-      'Three decadent chocolate textures—soft cocoa sponge, whipped chocolate mousse, and mirror dark ganache.',
-    image: '/assets/aistudio/IMG_a5657f79-1b65-4fdb-af73-0adc7d90a4de_19b3b2dc.jpg',
   },
 ];
 

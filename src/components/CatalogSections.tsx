@@ -156,7 +156,7 @@ export const CatalogSections: React.FC<CatalogSectionsProps> = ({
           </div>
 
           {/* Pastries Grid */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {filteredPastries.map((item) => (
               <ProductCard
                 key={item.id}
