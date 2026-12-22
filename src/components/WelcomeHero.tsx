@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown, ShoppingBag } from 'lucide-react';
 import { CrownLogo } from './CrownLogo';
@@ -6,34 +6,143 @@ import { HERO_BAKERY_VIDEO } from '../data/catalog';
 import heroBakeryVideoUrl from '../media/hero-bakery.mp4';
 import heroBakeryPosterUrl from '../media/hero-bakery-poster.jpg';
 
+const VIDEO_SOURCES = [heroBakeryVideoUrl, HERO_BAKERY_VIDEO];
+
+function isValidMp4Buffer(buffer: ArrayBuffer): boolean {
+  if (buffer.byteLength < 12) return false;
+  const bytes = new Uint8Array(buffer, 4, 4);
+  return (
+    bytes[0] === 0x66 && // 'f'
+    bytes[1] === 0x74 && // 't'
+    bytes[2] === 0x79 && // 'y'
+    bytes[3] === 0x70 // 'p'
+  );
+}
+
 export const WelcomeHero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const blobUrlRef = useRef<string | null>(null);
+  const blobAttemptedRef = useRef(false);
 
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const [blobSrc, setBlobSrc] = useState<string | null>(null);
+  const [isVideoReady, setIsVideoReady] = useState(false);
+
+  const activeSrc = blobSrc ?? VIDEO_SOURCES[sourceIndex];
+
+  // Ensure proper muted/inline attributes and reliable autoplay across desktop & mobile browsers.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Ensure muted autoplay works reliably across browsers in production builds.
     video.defaultMuted = true;
     video.muted = true;
     video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
 
-    const tryPlay = () => {
+    const attemptPlay = () => {
+      if (!video) return;
+      video.muted = true;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // Silently ignore if the browser power-saver policy defers autoplay.
+          // Autoplay deferred by browser power-saver policy; retried on user interaction below.
         });
       }
     };
 
-    tryPlay();
-    video.addEventListener('canplay', tryPlay, { once: true });
+    const handleReady = () => {
+      setIsVideoReady(true);
+      attemptPlay();
+    };
+
+    if (video.readyState >= 2) {
+      handleReady();
+    } else {
+      video.load();
+      attemptPlay();
+    }
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && video.paused) {
+        attemptPlay();
+      }
+    };
+
+    const handleFirstInteraction = () => {
+      if (video.paused) {
+        attemptPlay();
+      }
+    };
+
+    video.addEventListener('loadeddata', handleReady);
+    video.addEventListener('canplay', attemptPlay);
+    video.addEventListener('playing', handleReady);
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true, once: true });
+    window.addEventListener('touchstart', handleFirstInteraction, { passive: true, once: true });
+    window.addEventListener('keydown', handleFirstInteraction, { once: true });
 
     return () => {
-      video.removeEventListener('canplay', tryPlay);
+      video.removeEventListener('loadeddata', handleReady);
+      video.removeEventListener('canplay', attemptPlay);
+      video.removeEventListener('playing', handleReady);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('touchstart', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+    };
+  }, [activeSrc]);
+
+  // Clean up any Blob URL created by the fallback loader.
+  useEffect(() => {
+    return () => {
+      if (blobUrlRef.current) {
+        URL.revokeObjectURL(blobUrlRef.current);
+        blobUrlRef.current = null;
+      }
     };
   }, []);
+
+  const tryBlobFallback = async () => {
+    if (blobAttemptedRef.current) return;
+    blobAttemptedRef.current = true;
+
+    for (const candidateUrl of VIDEO_SOURCES) {
+      try {
+        const res = await fetch(candidateUrl, { credentials: 'same-origin' });
+        if (!res.ok) continue;
+
+        const buffer = await res.arrayBuffer();
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('video/') && !isValidMp4Buffer(buffer)) {
+          // Skip HTML error or auth redirect responses.
+          continue;
+        }
+
+        const nextBlobUrl = URL.createObjectURL(new Blob([buffer], { type: 'video/mp4' }));
+        if (blobUrlRef.current) {
+          URL.revokeObjectURL(blobUrlRef.current);
+        }
+        blobUrlRef.current = nextBlobUrl;
+        setBlobSrc(nextBlobUrl);
+        return;
+      } catch {
+        // Try the next candidate URL.
+      }
+    }
+  };
+
+  const handleVideoError = () => {
+    if (blobSrc) return;
+    if (sourceIndex < VIDEO_SOURCES.length - 1) {
+      setSourceIndex((prev) => prev + 1);
+      return;
+    }
+    void tryBlobFallback();
+  };
 
   return (
     <section
@@ -42,20 +151,32 @@ export const WelcomeHero: React.FC = () => {
     >
       {/* Original Canva MP4 background video — preserved & softly blurred behind pearlescent navy veil */}
       <div className="absolute inset-0 overflow-hidden">
+        {/* Crisp poster fallback from the exact same original video so visitors never see a blank frame */}
+        <img
+          src={heroBakeryPosterUrl}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-[68%_50%] blur-[2px] scale-[1.03] transform-gpu"
+        />
+
         <video
           ref={videoRef}
+          src={activeSrc}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
           poster={heroBakeryPosterUrl}
+          disablePictureInPicture
+          disableRemotePlayback
+          onError={handleVideoError}
           aria-label="Maison Royale cake decorating showcase video"
-          className="w-full h-full object-cover object-[68%_50%] blur-[2px] scale-[1.03]"
-        >
-          <source src={heroBakeryVideoUrl} type="video/mp4" />
-          <source src={HERO_BAKERY_VIDEO} type="video/mp4" />
-        </video>
+          className={`relative w-full h-full object-cover object-[68%_50%] blur-[2px] scale-[1.03] transform-gpu transition-opacity duration-500 ${
+            isVideoReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
 
         {/* Luminous Powder-Blue & Deep Navy translucent veil so the video remains clearly visible */}
         <div
